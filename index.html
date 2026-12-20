@@ -115,6 +115,24 @@
     }
     .gallery a:hover img { transform: scale(1.05); }
 
+    /* Video Gallery */
+    .video-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 800px) {
+      .video-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .video-card { overflow: hidden; }
+    .video-card iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+    }
+    .video-card h3 { margin: 14px 16px 16px; font-size: 17px; }
+
     /* Lightbox (JS gesteuert) */
     .lightbox-overlay {
       display:none; position:fixed; inset:0; z-index:999;
@@ -182,6 +200,7 @@
           <li><a href="#setliste">Set-Liste</a></li>
           <li><a href="#band">Band</a></li>
           <li><a href="#termine">Termine</a></li>
+          <li><a href="#videos">Videos</a></li>
           <li><a href="#galerie">Galerie</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
         </ul>
@@ -288,6 +307,24 @@
       </div>
     </section>
 
+    <!-- VIDEOS -->
+    <section id="videos" class="wrap">
+      <h2 class="section-title">Videos</h2>
+      <div class="video-grid">
+        <article class="card video-card">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/videoseries?list=PL57PGcbA2-MzBuNXgXJ9eis2AbcjGGgza"
+            title="Shed House Band – YouTube Playlist"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin">
+          </iframe>
+          <h3>Live und Repertoire</h3>
+        </article>
+      </div>
+    </section>
+
     <!-- GALLERY with Lightbox -->
     <section id="galerie" class="wrap">
       <h2 class="section-title">Galerie</h2>
@@ -363,9 +400,7 @@
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // ---- Termine via JSON pflegen ----
-    const SHOWS = [
-      { date: '2026-08-01', city: 'Engishofen (bei Amriswil)', venue: 'Summerfäscht 2026', tickets: null }
-    ];
+    const SHOWS = [];
 
     function formatDate(iso){
       try {

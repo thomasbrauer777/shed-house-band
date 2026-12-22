@@ -102,6 +102,9 @@
       .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
     }
     .member-figure {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
       padding: 0;
       border: 0;
       background: none;
@@ -109,11 +112,22 @@
       font: inherit;
       font-weight: 700;
       text-align: left;
-      text-decoration: underline dotted;
-      text-underline-offset: 3px;
+      text-decoration: none;
       cursor: pointer;
     }
-    .member-figure:hover, .member-figure:focus-visible { text-decoration-style: solid; }
+    .member-figure span {
+      text-decoration: underline dotted;
+      text-underline-offset: 3px;
+    }
+    .member-figure:hover span, .member-figure:focus-visible span { text-decoration-style: solid; }
+    .member-thumbnail {
+      width: 64px;
+      height: 86px;
+      flex: none;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 6px;
+    }
     .figure-dialog {
       position: relative;
       width: fit-content;
@@ -301,12 +315,12 @@
     <section class="wrap" id="band">
       <h2 class="section-title">Mitglieder</h2>
       <div class="grid cols-3">
-        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-bernhard.jpg" data-member="Bernhard Lüthi">Bernhard Lüthi</button><br><span style="color:var(--muted)">Piano &amp; Hammond</span></div>
-        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-peter.jpg" data-member="Peter Knüsel">Peter Knüsel</button><br><span style="color:var(--muted)">Bass</span></div>
-        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-mi.jpg" data-member="Mi Schroeder">Mi Schroeder</button><br><span style="color:var(--muted)">Schlagzeug</span></div>
-        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-bruno.jpg" data-member="Bruno Knüsel">Bruno Knüsel</button><br><span style="color:var(--muted)">Gitarre</span></div>
-        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-thomas.jpg" data-member="Thomas Bräuer">Thomas Bräuer</button><br><span style="color:var(--muted)">Gesang &amp; Gitarre</span></div>
-        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-severine.jpg" data-member="Severine Bräuer">Severine Bräuer</button><br><span style="color:var(--muted)">Gesang</span></div>
+        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-bernhard.jpg" data-member="Bernhard Lüthi"><img class="member-thumbnail" src="media/figur-bernhard.jpg" alt="" aria-hidden="true"><span>Bernhard Lüthi</span></button><br><span style="color:var(--muted)">Piano &amp; Hammond</span></div>
+        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-peter.jpg" data-member="Peter Knüsel"><img class="member-thumbnail" src="media/figur-peter.jpg" alt="" aria-hidden="true"><span>Peter Knüsel</span></button><br><span style="color:var(--muted)">Bass</span></div>
+        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-mi.jpg" data-member="Mi Schroeder"><img class="member-thumbnail" src="media/figur-mi.jpg" alt="" aria-hidden="true"><span>Mi Schroeder</span></button><br><span style="color:var(--muted)">Schlagzeug</span></div>
+        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-bruno.jpg" data-member="Bruno Knüsel"><img class="member-thumbnail" src="media/figur-bruno.jpg" alt="" aria-hidden="true"><span>Bruno Knüsel</span></button><br><span style="color:var(--muted)">Gitarre</span></div>
+        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-thomas.jpg" data-member="Thomas Bräuer"><img class="member-thumbnail" src="media/figur-thomas.jpg" alt="" aria-hidden="true"><span>Thomas Bräuer</span></button><br><span style="color:var(--muted)">Gesang &amp; Gitarre</span></div>
+        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-severine.jpg" data-member="Severine Bräuer"><img class="member-thumbnail" src="media/figur-severine.jpg" alt="" aria-hidden="true"><span>Severine Bräuer</span></button><br><span style="color:var(--muted)">Gesang</span></div>
       </div>
     </section>
     <dialog class="figure-dialog" id="figure-dialog" aria-label="Bandfigur">

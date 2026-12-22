@@ -101,6 +101,56 @@
       .grid.cols-2 { grid-template-columns: 1fr 1fr; }
       .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
     }
+    .member-figure {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      text-align: left;
+      text-decoration: underline dotted;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .member-figure:hover, .member-figure:focus-visible { text-decoration-style: solid; }
+    .figure-dialog {
+      position: relative;
+      width: fit-content;
+      max-width: 92vw;
+      max-height: 94vh;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 16px;
+      background: var(--panel);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+    .figure-dialog::backdrop { background: rgba(0,0,0,.88); backdrop-filter: blur(4px); }
+    .figure-dialog img {
+      display: block;
+      width: auto;
+      max-width: calc(92vw - 32px);
+      max-height: calc(94vh - 76px);
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .figure-dialog p { margin: 8px 0 0; font-weight: 700; }
+    .figure-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 1;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 50%;
+      background: rgba(0,0,0,.7);
+      color: white;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+    }
 
     /* About */
     .about { display: grid; gap: 20px; grid-template-columns: 1fr; }
@@ -251,14 +301,19 @@
     <section class="wrap" id="band">
       <h2 class="section-title">Mitglieder</h2>
       <div class="grid cols-3">
-        <div class="card p-16"><strong>Bernhard Lüthi</strong><br><span style="color:var(--muted)">Piano &amp; Hammond</span></div>
-        <div class="card p-16"><strong>Peter Knüsel</strong><br><span style="color:var(--muted)">Bass</span></div>
-        <div class="card p-16"><strong>Mi Schroeder</strong><br><span style="color:var(--muted)">Schlagzeug</span></div>
-        <div class="card p-16"><strong>Bruno Knüsel</strong><br><span style="color:var(--muted)">Gitarre</span></div>
-        <div class="card p-16"><strong>Thomas Bräuer</strong><br><span style="color:var(--muted)">Gesang &amp; Gitarre</span></div>
-        <div class="card p-16"><strong>Severine Bräuer</strong><br><span style="color:var(--muted)">Gesang</span></div>
+        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-bernhard.jpg" data-member="Bernhard Lüthi">Bernhard Lüthi</button><br><span style="color:var(--muted)">Piano &amp; Hammond</span></div>
+        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-peter.jpg" data-member="Peter Knüsel">Peter Knüsel</button><br><span style="color:var(--muted)">Bass</span></div>
+        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-mi.jpg" data-member="Mi Schroeder">Mi Schroeder</button><br><span style="color:var(--muted)">Schlagzeug</span></div>
+        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-bruno.jpg" data-member="Bruno Knüsel">Bruno Knüsel</button><br><span style="color:var(--muted)">Gitarre</span></div>
+        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-thomas.jpg" data-member="Thomas Bräuer">Thomas Bräuer</button><br><span style="color:var(--muted)">Gesang &amp; Gitarre</span></div>
+        <div class="card p-16"><button class="member-figure" type="button" data-figure="media/figur-severine.jpg" data-member="Severine Bräuer">Severine Bräuer</button><br><span style="color:var(--muted)">Gesang</span></div>
       </div>
     </section>
+    <dialog class="figure-dialog" id="figure-dialog" aria-label="Bandfigur">
+      <button class="figure-close" id="figure-close" type="button" aria-label="Schliessen">×</button>
+      <img id="figure-preview" alt="" />
+      <p id="figure-caption"></p>
+    </dialog>
 
     <!-- SETLISTE 
     <section class="wrap" id="setliste">
@@ -303,7 +358,8 @@
 
     <!-- SHOWS -->
     <section id="termine" class="wrap shows">
-      <h2 class="section-title">Termine</h2>
+      <h2 class="section-title">Konzerte</h2>
+      <h3>Nächste Konzerte</h3>
       <div class="card p-16">
         <table aria-label="Konzerttermine">
           <thead>
@@ -318,6 +374,25 @@
             <tr>
               <td colspan="4" style="text-align:center; color:var(--muted); padding:22px;">
                 Aktuell keine Termine. Neue Shows werden hier veröffentlicht.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 id="vergangene-konzerte">Vergangene Konzerte</h3>
+      <div class="card p-16">
+        <table aria-label="Vergangene Konzerte">
+          <thead>
+            <tr>
+              <th style="width: 20%">Datum</th>
+              <th style="width: 35%">Ort</th>
+              <th>Venue / Event</th>
+            </tr>
+          </thead>
+          <tbody id="past-shows-body">
+            <tr>
+              <td colspan="3" style="text-align:center; color:var(--muted); padding:22px;">
+                Bisher keine vergangenen Konzerte. Gespielte Shows werden hier aufgeführt.
               </td>
             </tr>
           </tbody>
@@ -461,8 +536,27 @@
     // Jahr aktualisieren
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    const figureDialog = document.getElementById('figure-dialog');
+    const figurePreview = document.getElementById('figure-preview');
+    const figureCaption = document.getElementById('figure-caption');
+    document.querySelectorAll('.member-figure').forEach(button => {
+      button.addEventListener('click', () => {
+        figurePreview.src = button.dataset.figure;
+        figurePreview.alt = `Sammelfigur von ${button.dataset.member}`;
+        figureCaption.textContent = button.dataset.member;
+        figureDialog.showModal();
+      });
+    });
+    document.getElementById('figure-close').addEventListener('click', () => figureDialog.close());
+    figureDialog.addEventListener('click', event => {
+      if(event.target === figureDialog) figureDialog.close();
+    });
+
     // ---- Termine via JSON pflegen ----
-    const SHOWS = [];
+    const SHOWS = [
+      { date: '2026-08-01', city: 'Engishofen', venue: 'Open Air' },
+      { date: '2026-08-29', city: 'Glarisegg', venue: 'Jubiläum' }
+    ];
 
     function formatDate(iso){
       try {
@@ -471,26 +565,45 @@
       } catch { return iso; }
     }
 
-    function renderShows(){
-      const tbody = document.getElementById('shows-body');
+    function renderShows(shows, tbodyId, emptyMessage, includeTickets = true){
+      const tbody = document.getElementById(tbodyId);
       if(!tbody) return;
-      if(!SHOWS.length){ return; }
       tbody.innerHTML = '';
-      SHOWS
-        .slice()
-        .sort((a,b)=> new Date(a.date) - new Date(b.date))
-        .forEach(s => {
-          const tr = document.createElement('tr');
-          tr.innerHTML = `
-            <td>${formatDate(s.date)}</td>
-            <td>${s.city || ''}</td>
-            <td>${s.venue || ''}</td>
-            <td>${s.tickets ? `<a href="${s.tickets}" target="_blank" rel="noopener">Tickets</a>` : '–'}</td>
-          `;
-          tbody.appendChild(tr);
-        });
+      if(!shows.length){
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td colspan="${includeTickets ? 4 : 3}" style="text-align:center; color:var(--muted); padding:22px;">${emptyMessage}</td>`;
+        tbody.appendChild(tr);
+        return;
+      }
+      shows.forEach(s => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${formatDate(s.date)}</td>
+          <td>${s.city || ''}</td>
+          <td>${s.venue || ''}</td>
+          ${includeTickets ? `<td>${s.tickets ? `<a href="${s.tickets}" target="_blank" rel="noopener">Tickets</a>` : '–'}</td>` : ''}
+        `;
+        tbody.appendChild(tr);
+      });
     }
-    renderShows();
+
+    function todayISO(){
+      const today = new Date();
+      return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    }
+
+    const today = todayISO();
+    renderShows(
+      SHOWS.filter(show => show.date >= today).sort((a, b) => a.date.localeCompare(b.date)),
+      'shows-body',
+      'Aktuell keine Termine. Neue Shows werden hier veröffentlicht.'
+    );
+    renderShows(
+      SHOWS.filter(show => show.date < today).sort((a, b) => b.date.localeCompare(a.date)),
+      'past-shows-body',
+      'Bisher keine vergangenen Konzerte. Gespielte Shows werden hier aufgeführt.',
+      false
+    );
 
     // ---- Lightbox (mit Navigation & Tastatur) ----
     const images = [

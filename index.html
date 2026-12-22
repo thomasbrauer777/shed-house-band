@@ -31,15 +31,27 @@
   </script>
   <link rel="preload" as="image" href="media/wood-bg.jpg">
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Work+Sans:wght@400;600&display=swap');
+
     :root {
-      --bg: #0f0a07;
-      --panel: #1a120d;
-      --text: #f3e9dc;
-      --muted: #d7ccb9;
-      --accent: #d97706;
-      --accent-2: #a16207;
-      --ring: rgba(217,119,6,.45);
-      --shadow: 0 10px 30px rgba(0,0,0,.45);
+      --color-vintage-blue: #2C4B60;
+      --color-shed-wood: #7A5C3E;
+      --color-cream: #F2E8CF;
+      --color-banner-orange: #D9532F;
+      --color-badge-yellow: #E8B84B;
+      --color-dark-ink: #1C2833;
+      --font-heading: 'Oswald', sans-serif;
+      --font-body: 'Work Sans', sans-serif;
+      --border-vintage: 3px solid var(--color-cream);
+      --shadow-retro: 6px 6px 0 var(--color-dark-ink);
+      --bg: var(--color-vintage-blue);
+      --panel: var(--color-cream);
+      --text: var(--color-cream);
+      --muted: rgba(242,232,207,.82);
+      --accent: var(--color-banner-orange);
+      --accent-2: var(--color-banner-orange);
+      --ring: rgba(232,184,75,.55);
+      --shadow: var(--shadow-retro);
     }
     * { box-sizing: border-box; }
     html, body { height: 100%; }
@@ -270,6 +282,214 @@
       background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
     }
     .p-16 { padding: 16px; }
+
+    /* Vintage blister-pack visual theme */
+    html { scroll-behavior: smooth; }
+    body {
+      position: relative;
+      font-family: var(--font-body);
+      color: var(--color-cream);
+      background: var(--color-vintage-blue);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      pointer-events: none;
+      opacity: .04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 180 180%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+    h1, h2, h3 {
+      color: var(--color-cream);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      text-shadow: 3px 3px 0 var(--color-dark-ink);
+    }
+    header {
+      background: var(--color-vintage-blue);
+      border-bottom: var(--border-vintage);
+      box-shadow: 0 4px 0 rgba(28,40,51,.55);
+      backdrop-filter: blur(8px);
+    }
+    .brand { color: var(--color-cream); font-family: var(--font-heading); text-transform: uppercase; }
+    .brand .logo {
+      border: 2px solid var(--color-dark-ink);
+      border-radius: 6px;
+      background: var(--color-banner-orange);
+      box-shadow: 3px 3px 0 var(--color-dark-ink);
+    }
+    .nav ul { flex-wrap: wrap; }
+    .nav a {
+      color: var(--color-cream);
+      font-family: var(--font-heading);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    main { padding: 16px 0 36px; }
+    main > section.wrap {
+      position: relative;
+      margin: 28px auto;
+      padding: 32px 28px;
+      border: var(--border-vintage);
+      border-radius: 10px;
+      background: var(--color-vintage-blue);
+      box-shadow: var(--shadow-retro), inset 0 0 0 1px rgba(28,40,51,.25), inset 0 0 24px rgba(28,40,51,.16);
+    }
+    main > section.hero.wrap {
+      margin-top: 20px;
+      padding: 58px 28px 42px;
+      background: var(--color-vintage-blue);
+    }
+    main > section#about,
+    main > section#termine,
+    main > section#galerie {
+      background: var(--color-shed-wood);
+    }
+    .hero h1 { font-size: clamp(36px, 5vw, 64px); }
+    .hero p, .about p { color: var(--color-cream); }
+    .section-title {
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 0 26px;
+      padding: 8px 18px;
+      border: 2px solid var(--color-dark-ink);
+      border-radius: 3px;
+      background: var(--color-banner-orange);
+      box-shadow: 4px 4px 0 var(--color-dark-ink);
+      transform: rotate(-1deg);
+    }
+    .card {
+      --muted: rgba(28,40,51,.78);
+      color: var(--color-dark-ink);
+      background: var(--color-cream);
+      border: var(--border-vintage);
+      border-radius: 10px;
+      box-shadow: var(--shadow-retro);
+    }
+    .card h3 { color: var(--color-dark-ink); text-shadow: none; }
+    .badge {
+      padding: 5px 12px;
+      border: 2px solid var(--color-dark-ink);
+      border-radius: 4px;
+      background: var(--color-badge-yellow);
+      color: var(--color-dark-ink);
+      font-weight: 700;
+      transform: rotate(-3deg);
+    }
+    .shows th, .shows td {
+      color: var(--color-dark-ink);
+      border-bottom-color: rgba(28,40,51,.2);
+    }
+    .shows tr:hover { background: rgba(217,83,47,.12); }
+    .gallery a img {
+      border: 3px solid var(--color-cream);
+      border-radius: 8px;
+      box-shadow: 4px 4px 0 var(--color-dark-ink);
+    }
+    .about .img {
+      border: 3px solid var(--color-cream);
+      border-radius: 10px;
+      box-shadow: var(--shadow-retro);
+    }
+    .cta, button:not(.member-figure), .lightbox-close {
+      border: 2px solid var(--color-dark-ink);
+      border-radius: 4px;
+      background: var(--color-banner-orange);
+      color: var(--color-cream);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      box-shadow: 4px 4px 0 var(--color-dark-ink);
+      transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+    }
+    .cta { text-decoration: none; }
+    .cta:hover, button:not(.member-figure):hover, .lightbox-close:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--color-dark-ink);
+      filter: brightness(1.05);
+      text-decoration: none;
+    }
+    .member-figure { color: var(--color-dark-ink); }
+    .member-figure:focus-visible, button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--color-badge-yellow);
+      outline-offset: 3px;
+    }
+    .figure-dialog {
+      border: var(--border-vintage);
+      border-radius: 10px;
+      background: var(--color-cream);
+      color: var(--color-dark-ink);
+      box-shadow: var(--shadow-retro);
+    }
+    .figure-dialog p { color: var(--color-dark-ink); }
+    .figure-close {
+      border: 2px solid var(--color-dark-ink);
+      border-radius: 4px;
+      background: var(--color-banner-orange);
+      color: var(--color-cream);
+      box-shadow: 3px 3px 0 var(--color-dark-ink);
+    }
+    .lightbox-btn {
+      border: 2px solid var(--color-dark-ink);
+      border-radius: 4px;
+      background: var(--color-banner-orange);
+      color: var(--color-cream);
+      box-shadow: 4px 4px 0 var(--color-dark-ink);
+    }
+    button.lightbox-btn:hover { transform: translateY(-50%) translate(-2px, -2px); }
+    .lightbox-close { padding: 3px 12px; }
+    input, textarea {
+      border: 2px solid var(--color-dark-ink);
+      border-radius: 4px;
+      background: var(--color-vintage-blue);
+      color: var(--color-cream);
+    }
+    input:focus, textarea:focus { box-shadow: 0 0 0 4px var(--ring); }
+    .contact label { color: var(--color-dark-ink); font-weight: 600; }
+    .card a { color: var(--color-dark-ink); text-decoration: underline; }
+    footer {
+      padding: 36px 0 60px;
+      border-top: var(--border-vintage);
+      background: var(--color-vintage-blue);
+      color: var(--color-cream);
+      box-shadow: inset 0 5px 0 rgba(28,40,51,.35);
+    }
+    .socials a {
+      border: 2px solid var(--color-dark-ink);
+      border-radius: 4px;
+      background: var(--color-banner-orange);
+      color: var(--color-cream);
+      font-family: var(--font-heading);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      box-shadow: 4px 4px 0 var(--color-dark-ink);
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+    .socials a:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--color-dark-ink);
+      text-decoration: none;
+    }
+    @media (max-width: 700px) {
+      .nav {
+        height: auto;
+        min-height: 64px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+      }
+      .nav ul { gap: 8px 14px; }
+      main > section.wrap { margin: 20px 14px; padding: 24px 18px; }
+      main > section.hero.wrap { padding: 38px 18px 30px; }
+      .section-title { padding: 7px 12px; }
+    }
   </style>
 </head>
 <body>

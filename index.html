@@ -141,7 +141,9 @@
       border-radius: 6px;
     }
     .figure-dialog {
-      position: relative;
+      position: fixed;
+      inset: 0;
+      margin: auto;
       width: fit-content;
       max-width: 92vw;
       max-height: 94vh;
@@ -289,7 +291,9 @@
       position: relative;
       font-family: var(--font-body);
       color: var(--color-cream);
-      background: var(--color-vintage-blue);
+      background: linear-gradient(rgba(28,40,51,.65), rgba(28,40,51,.65)),
+        url('media/band-sammelpack.jpg') center / cover fixed no-repeat var(--color-vintage-blue);
+      background-blend-mode: normal;
     }
     body::before {
       content: "";
@@ -342,7 +346,8 @@
     main > section.hero.wrap {
       margin-top: 20px;
       padding: 58px 28px 42px;
-      background: var(--color-vintage-blue);
+      background: linear-gradient(rgba(28,40,51,.65), rgba(28,40,51,.65)),
+        url('media/band-sammelpack.jpg') center / cover no-repeat var(--color-vintage-blue);
     }
     main > section#about,
     main > section#termine,
